@@ -59,6 +59,9 @@ h1 {
 .examples a { display: block; border-radius: .7rem; cursor: zoom-in; }
 .examples img {
   width: 100%;
+  aspect-ratio: 22 / 15;
+  object-fit: contain;
+  background: #101923;
   border-radius: inherit;
   border: 1px solid #534169;
 }
