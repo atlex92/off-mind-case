@@ -3,60 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Как устроен Off Mind — личный Telegram-бот, который превращает текст и голосовые сообщения в напоминания.">
-  <meta name="theme-color" content="#141329">
-  <title>Off Mind — кейс Telegram-бота</title>
+  <title>Off Mind — Telegram-бот за неделю с Codex</title>
+  <meta name="description" content="Портфолио-кейс Off Mind: неделя работы над личным Telegram-ботом для напоминаний, спеки, ADR, агентские навыки, ревью и 1 381 автоматический тест.">
+  <meta name="theme-color" content="#faf8f3">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Off Mind — Telegram-бот за неделю с Codex">
+  <meta property="og:description" content="Личные напоминания в Telegram. Как я организовал разработку с Codex и проверял результат.">
+  <meta property="og:url" content="https://atlex92.github.io/off-mind-case/">
+  <meta property="og:image" content="https://atlex92.github.io/off-mind-case/assets/dialogue.png">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="canonical" href="https://atlex92.github.io/off-mind-case/">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="34" height="34"> Off Mind</a>
-    <nav aria-label="Разделы кейса"><a href="#scenario">Сценарий</a><a href="#architecture">Как устроен</a></nav>
+  <header class="masthead sheet">
+    <span>Портфолио <span aria-hidden="true">/</span> Пет-проект</span>
+    <a href="https://github.com/atlex92">atlex92</a>
   </header>
-  <main id="top">
-    <section class="hero wrap" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="label">Личный проект · Telegram-бот</p>
-        <h1 id="title">Off Mind</h1>
-        <p class="lede">Личные напоминания из текста и голосовых.</p>
-        <p>Пишешь «по будням в 8:30 планёрка» — бот разбирает расписание, показывает карточку и напоминает прямо в чате.</p>
-        <a class="action" href="#scenario">Посмотреть сценарий</a>
-      </div>
-      <figure class="hero-image">
-        <a href="assets/dialogue.png"><img src="assets/dialogue.png" width="640" height="360" alt="Два сообщения в чате Off Mind: бот сохраняет планёрку по будням и предлагает проверить напоминание, распознанное из голосового."></a>
-        <figcaption>Иллюстрация двух способов создать напоминание</figcaption>
-      </figure>
-    </section>
-
-    <section class="scenario wrap" id="scenario" aria-labelledby="scenario-title">
-      <div>
-        <p class="label">Пользовательский сценарий</p>
-        <h2 id="scenario-title">Одно сообщение, и дело записано</h2>
-        <dl class="steps">
-          <div><dt>Написать или сказать</dt><dd>Бот выделяет действие, время и расписание. Если данных не хватает, задаёт один уточняющий вопрос о недостающей части.</dd></div>
-          <div><dt>Проверить и поправить</dt><dd>Готовая текстовая фраза сразу превращается в карточку. После голосового бот сначала показывает, что распознал, и ждёт нажатия «Сохранить».</dd></div>
-          <div><dt>Получить и отметить</dt><dd>В срок бот присылает напоминание. Его можно отложить или отметить «Готово». Для отдельного напоминания можно выбрать тихие уведомления.</dd></div>
-        </dl>
-      </div>
-      <figure class="screenshot">
-        <a href="assets/telegram.png"><img src="assets/telegram.png" width="430" height="559" loading="lazy" alt="Скриншот Telegram: сообщение про тренировку дочери, карточка сохранённого напоминания на 19:00 и кнопки правки."></a>
-        <figcaption>Реальный чат · создание и правка напоминания</figcaption>
-      </figure>
-    </section>
-
-    <section class="architecture" id="architecture" aria-labelledby="architecture-title">
-      <div class="wrap">
-        <p class="label">Инженерная часть</p>
-        <h2 id="architecture-title">Как устроен бот</h2>
-        <div class="details">
-          <article><h3>Разбор фраз</h3><p>Парсер обрабатывает русский и английский текст. Расписание может быть разовым, ежедневным или по выбранным дням недели. Голос распознаётся локально на VPS.</p></article>
-          <article><h3>Доставка</h3><p>Python-процесс получает обновления через Telegram Bot API и хранит расписания в SQLite. При повторе новое сообщение заменяет предыдущее после успешной отправки.</p></article>
-          <article><h3>Эксплуатация</h3><p>Отдельный админ-бот показывает агрегированную статистику и присылает ошибки и алерты ресурсов. Еженедельные копии SQLite ротируются на VPS.</p></article>
+  <main class="sheet">
+    <article aria-labelledby="case-title">
+      <div class="opening">
+        <div class="introduction">
+          <img class="mark" src="assets/icon.png" width="48" height="48" alt="">
+          <h1 id="case-title">Off <em>Mind</em></h1>
+          <p class="deck">Личные напоминания в Telegram</p>
+          <p class="intro">За неделю я сделал с помощью Codex бота для себя и друзей. Ему можно написать «по будням в 8:30 планёрка» или отправить голосовое. Бот сохранит расписание и напомнит в том же чате.</p>
+          <dl class="facts">
+            <div><dt>Срок работы</dt><dd>Одна неделя</dd></div>
+            <div><dt>Последний прогон</dt><dd>1&#8239;381 тест прошёл</dd></div>
+          </dl>
         </div>
+        <figure class="evidence">
+          <a href="assets/telegram.png"><img src="assets/telegram.png" width="430" height="559" alt="Реальный чат Telegram. Off Mind сохранил напоминание забрать дочку с тренировки в 19:00 и показал кнопки правки."></a>
+          <figcaption>Скриншот рабочего бота в Telegram</figcaption>
+        </figure>
       </div>
-    </section>
+
+      <section class="passage" aria-labelledby="process">
+        <h2 id="process">Как работал с Codex</h2>
+        <p>Я задавал сценарии, проверял бота в Telegram и уточнял, что нужно переделать. Ожидаемое поведение фиксировал в спеках, архитектурные решения — в ADR. Агентские навыки задавали порядок диагностики и проверок. Изменения проходили ревью и автоматические тесты.</p>
+      </section>
+
+      <section class="passage" aria-labelledby="internals">
+        <h2 id="internals">Что внутри</h2>
+        <div>
+          <p>Парсер извлекает из текста дело, срок и расписание. Голос распознаётся локально на VPS, а результат можно проверить перед сохранением. Напоминания хранятся в SQLite. Отдельный админ-бот показывает статистику и присылает ошибки и алерты по ресурсам.</p>
+          <figure class="render">
+            <a href="assets/dialogue.png"><img src="assets/dialogue.png" width="640" height="360" loading="lazy" alt="Иллюстрация двух способов создать напоминание: написать про планёрку или продиктовать, когда забрать заказ."></a>
+            <figcaption>Иллюстрация текстового и голосового ввода</figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
   </main>
-  <footer class="wrap footer"><span>Off Mind</span><a href="https://github.com/atlex92">Профиль автора на GitHub</a></footer>
+  <footer class="masthead footer sheet">
+    <span>Off Mind</span>
+    <a href="https://github.com/atlex92">Профиль на GitHub</a>
+  </footer>
 </body>
 </html>
