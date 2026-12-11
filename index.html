@@ -14,7 +14,8 @@
   <meta property="og:locale" content="ru_RU">
   <link rel="canonical" href="https://atlex92.github.io/off-mind-case/">
   <link rel="icon" href="assets/off-mind-avatar.jpg">
-  <link rel="stylesheet" href="style.css?v=violet">
+  <link rel="stylesheet" href="style.css?v=lightbox">
+  <script src="screenshots.js" defer></script>
 </head>
 <body>
   <main>
@@ -33,13 +34,13 @@
           <div class="examples">
             <figure>
               <figcaption>Текст</figcaption>
-              <a href="assets/telegram-text.png" aria-label="Открыть скриншот текстового сценария">
+              <a href="assets/telegram-text.png" data-screenshot="Текст" aria-label="Увеличить скриншот текстового сценария">
                 <img src="assets/telegram-text.png" width="440" height="216" alt="В Telegram просят напомнить о тренировке завтра в 19:00. Off Mind показывает карточку с задачей и сроком.">
               </a>
             </figure>
             <figure>
               <figcaption>Голос</figcaption>
-              <a href="assets/telegram-voice.png" aria-label="Открыть скриншот голосового сценария">
+              <a href="assets/telegram-voice.png" data-screenshot="Голос" aria-label="Увеличить скриншот голосового сценария">
                 <img src="assets/telegram-voice.png" width="440" height="216" alt="После голосового сообщения Off Mind показывает распознанное действие «покушать», срок и кнопки «Сохранить» и «Отмена».">
               </a>
             </figure>
@@ -79,6 +80,20 @@
 
   <footer class="sheet footer">
     <a class="try-bot" href="https://t.me/off_mind_bot">Попробовать бота</a>
+    <a class="contact" href="https://t.me/alexYukhin">Связаться с админом</a>
   </footer>
+
+  <dialog class="screenshot-dialog" aria-labelledby="screenshot-title">
+    <div class="screenshot-toolbar">
+      <h2 id="screenshot-title"></h2>
+      <button type="button" class="screenshot-zoom" aria-pressed="false">150%</button>
+      <form method="dialog">
+        <button type="submit" class="screenshot-close" aria-label="Закрыть скриншот" autofocus>×</button>
+      </form>
+    </div>
+    <div class="screenshot-viewport">
+      <img class="screenshot-full" alt="">
+    </div>
+  </dialog>
 </body>
 </html>
